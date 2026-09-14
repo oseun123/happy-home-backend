@@ -29,6 +29,8 @@ return [
         'guards' => [
             'web',
             'api',
+            'sanctum',
+            'superadmin',
         ],
         'resolver' => OwenIt\Auditing\Resolvers\UserResolver::class,
     ],

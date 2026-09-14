@@ -5,10 +5,12 @@ namespace App\Models;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Notifications\Notifiable;
+use OwenIt\Auditing\Contracts\Auditable as AuditableContract;
+use OwenIt\Auditing\Auditable;
 
-class Superadmin extends Authenticatable
+class Superadmin extends Authenticatable implements AuditableContract
 {
-    use HasApiTokens, Notifiable;
+    use HasApiTokens, Notifiable, Auditable;
 
     protected $table = 'superadmins';
 
@@ -20,4 +22,9 @@ class Superadmin extends Authenticatable
     ];
 
     protected $hidden = ['password'];
+
+    protected $auditExclude = [
+        'password',
+        'reset_token',
+    ];
 }
