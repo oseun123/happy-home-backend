@@ -26,7 +26,7 @@ class UserContactController extends Controller
             'street_name' => 'required|string',
             'land_mark' => 'nullable|string',
             'lga' => 'required|string',
-            'postal_code' => 'required|string',
+            'postal_code' => 'nullable|string',
             'state' => 'required|string',
             'nationality' => 'required|string',
         ]);
@@ -70,7 +70,7 @@ class UserContactController extends Controller
             'street_name' => 'sometimes|required|string',
             'land_mark' => 'nullable|string',
             'lga' => 'sometimes|required|string',
-            'postal_code' => 'sometimes|required|string',
+            'postal_code' => 'nullable|string',
             'state' => 'sometimes|required|string',
             'nationality' => 'sometimes|required|string',
         ]);
