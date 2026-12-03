@@ -15,9 +15,12 @@ class CreatePostalCodesTable extends Migration
     {
         Schema::create('postal_codes', function (Blueprint $table) {
             $table->id();
-            $table->string('country', 64)->default('Nigeria');
-            $table->string('state', 64);
-            $table->string('lga', 128);
+            // Indexed columns are kept short so the composite
+            // (country, state, lga) key stays under MySQL's key-length limit
+            // (767 bytes on older InnoDB / 1000 bytes on MyISAM).
+            $table->string('country', 32)->default('Nigeria');
+            $table->string('state', 48);
+            $table->string('lga', 96);
             $table->string('area', 191)->nullable();
             $table->string('ward', 191)->nullable();
             $table->string('postal_code', 16);
