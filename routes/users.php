@@ -13,6 +13,7 @@ use App\Http\Controllers\UserContactController;
 use App\Http\Controllers\UserProfileController;
 use App\Http\Controllers\UserSettingController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\PostalCodeController;
 use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\VerifyAddressController;
 use App\Http\Controllers\PersonalProfileController;
@@ -34,6 +35,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
 
     Route::get('/settings/{key}', [SettingController::class, 'show']);
+
+    // Nigerian postal-code lookup (state + LGA -> area-level codes)
+    Route::get('/postal-codes', [PostalCodeController::class, 'index']);
+
     // delete account
     Route::post('/account/request-deletion', [AccountController::class, 'requestAccountDeletion']);
     Route::post('/account/cancel-deletion', [AccountController::class, 'cancelAccountDeletion']);
